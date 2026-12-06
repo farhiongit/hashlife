@@ -3,9 +3,11 @@
 // [GOSPER] Exploiting regularities in large cellular spaces, R.Wm. GOSPER, Physica D (Nonlinear Phenomena, volume 10) (1984) 75--80, North-Holland, Amsterdam.
 
 #define _GNU_SOURCE
+#define BDEBUG
 #include "hgolbi.h"
 #include "bitl.h"
 #include "map.h"
+#include <assert.h>
 #include <ctype.h>
 #include <errno.h>
 #include <inttypes.h>
@@ -241,7 +243,7 @@ macrocell_get_cells_in_window (MacrocellId m, size_t height, uintbig_t xmin, uin
     *xypos = (XYPos){
       .x = (intbig_t)uintbig_sub (xmin, uintbig_sub (UINTBIG_MAX, INTBIG_MAX)), .y = (intbig_t)uintbig_sub (ymin, uintbig_sub (UINTBIG_MAX, INTBIG_MAX))
     };
-    map_insert_data (cells, xypos);
+    assert (map_insert_data (cells, xypos));
     ret = ULL_TO_ULLL (1);
   }
   PRINT ("Collected %'U cells in macrocell.\n", ret);
@@ -307,7 +309,7 @@ macrocell_patternify (MacrocellId m, map * /* MacrocellId */ set) {
     macrocell_set_population (m);
     pm = malloc (sizeof (*pm));
     *pm = m;
-    map_insert_data (set, pm); // register the macrocell in the ordered set.
+    assert (map_insert_data (set, pm)); // register the macrocell in the ordered set.
     return m;
   }
 }
@@ -843,7 +845,7 @@ universe_cell_accessor (Universe *pUniverse, intbig_t sx, intbig_t sy, Macrocell
     l0.macrocells = map_create (0, macrocell_cmp, 0, 1) /* of MacrocellId */;
     MacrocellId *pm = malloc (sizeof (*pm));
     *pm = leaf;
-    map_insert_data (l0.macrocells, pm);
+    assert (map_insert_data (l0.macrocells, pm));
     Level l1 = {
       0
     };
@@ -1120,7 +1122,7 @@ universe_show_RESULT (Universe *pUniverse, MacrocellId m, SpaceTimeRegion offset
   else {
     SpaceTimeRegion *pst = malloc (sizeof (*pst));
     *pst = offset;
-    map_insert_data (already_explored, pst);
+    assert (map_insert_data (already_explored, pst));
   }
 
   // m should be registered already.

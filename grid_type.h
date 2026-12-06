@@ -7,4 +7,3 @@
 #define ONE LL_TO_LLL (1)
 #define ADD(a, b) intbig_add ((a), (b))
 #define MINUS(a) intbig_opposite (a)
-
